@@ -1,6 +1,6 @@
 <div align="center">
 
-# HelixEMR
+# HelixEMR APP
 
 ### Enterprise Electronic Medical Record System
 

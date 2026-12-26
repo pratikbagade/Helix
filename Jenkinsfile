@@ -37,6 +37,17 @@ pipeline {
                 '''
             }
         }
+	
+	stage('Deploy to EC2') {
+ 	    steps {
+        	sh '''
+            	   TAG=${BUILD_NUMBER} docker compose \
+                     --env-file /opt/helix/.env \
+                     -f /opt/helix/docker-compose.deploy.yml \
+                     up -d --no-build
+        '''
+       }
+ }
     }
 
     post {

@@ -1,9 +1,12 @@
-
 pipeline {
     agent any
 
     options {
         timestamps()
+    }
+
+    environment {
+        IMAGE_NAME = 'helixhealth/helixemr'
     }
 
     stages {
@@ -22,6 +25,16 @@ pipeline {
         stage('Verify WAR') {
             steps {
                 sh 'ls -lh webapp/target/*.war'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                    docker build \
+                      --target runtime \
+                      -t ${IMAGE_NAME}:${BUILD_NUMBER} .
+                '''
             }
         }
     }

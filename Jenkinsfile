@@ -15,7 +15,7 @@ pipeline {
 
         stage('Build and Test') {
             steps {
-                sh 'mvnw -B -ntp clean verify'
+                sh 'mvn -B -ntp clean verify'
             }
         }
 
